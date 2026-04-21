@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gestion des Produits</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <!-- Login Screen -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-lock"></i>
+                <h2>Administration</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+                <p class="login-hint">admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard (caché par défaut) -->
+    <div class="dashboard" id="dashboard" style="display: none;">
+        <!-- Notification Toast -->
+        <div id="toast" class="toast" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Produit enregistré avec succès</span>
+        </div>
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-header-content">
+                    <h2><i class="fas fa-chart-line"></i> Dashboard Admin</h2>
+                    <div class="dashboard-actions">
+                        <a href="index.html" class="btn btn-outline">
+                            <i class="fas fa-eye"></i> Voir le site
+                        </a>
+                        <button class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Déconnexion
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container dashboard-container">
+            <!-- Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-box"></i>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Produits</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tags"></i>
+                    <div class="stat-info">
+                        <h3 id="promoProducts">0</h3>
+                        <p>En promotion</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stat-info">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Commandes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire d'ajout/modification -->
+            <div class="product-form-section">
+                <h3><i class="fas fa-plus-circle"></i> <span id="formTitle">Ajouter un produit</span></h3>
+                <form id="productForm" class="product-form">
+                    <input type="hidden" id="productId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Nom du produit *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Catégorie *</label>
+                            <select id="productCategory" required>
+                                <option value="">Sélectionner</option>
+                                <option value="riz">Riz</option>
+                                <option value="mil">Mil</option>
+                                <option value="mais">Maïs</option>
+                                <option value="ble">Blé</option>
+                                <option value="autres">Autres</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Prix normal (FCFA) *</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPromoPrice">Prix promotionnel (FCFA)</label>
+                            <input type="number" id="productPromoPrice" step="0.01" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Image du produit</label>
+                        <div id="currentImagePreview" style="display: none; margin-bottom: 10px;">
+                            <img id="currentImage" src="" alt="Image actuelle" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd;">
+                        </div>
+                        <input type="file" id="productImage" accept="image/*">
+                        <small>Laissez vide pour garder l'image actuelle ou utiliser une image par défaut</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productWeights">Poids disponibles (kg) *</label>
+                        <div class="weights-input">
+                            <label><input type="checkbox" id="weight25" value="25" checked> 25kg</label>
+                            <label><input type="checkbox" id="weight50" value="50" checked> 50kg</label>
+                        </div>
+                        <small>Sélectionnez les poids disponibles pour ce produit</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="saveProductBtn">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancelEditBtn">
+                            <i class="fas fa-times"></i> Annuler
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Liste des produits -->
+            <div class="products-list-section">
+                <h3><i class="fas fa-list"></i> Liste des produits</h3>
+                <div class="table-responsive">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Nom</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Promo</th>
+                                <th>Poids</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsList">
+                            <!-- Produits injectés ici -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

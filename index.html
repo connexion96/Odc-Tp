@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riz & Céréales - Votre épicerie en ligne</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Riz<span>&</span>Céréales</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#accueil" class="active">Accueil</a></li>
+                    <li><a href="#produits">Produits</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="admin.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="panier.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Des céréales de qualité pour votre table</h2>
+                <p>Découvrez notre sélection de riz, mil, maïs et autres céréales soigneusement sélectionnés</p>
+                <a href="#produits" class="btn btn-primary">Voir nos produits</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filtres et Catégories -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all">Tous</button>
+                <button class="category-btn" data-category="riz">Riz</button>
+                <button class="category-btn" data-category="mil">Mil</button>
+                <button class="category-btn" data-category="mais">Maïs</button>
+                <button class="category-btn" data-category="ble">Blé</button>
+                <button class="category-btn" data-category="autres">Autres</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Produits -->
+    <section class="products-section" id="produits">
+        <div class="container">
+            <h2 class="section-title">Nos Produits</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront injectés ici par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contactez-nous</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>+223 76 74 14 96 </p>
+                            <p>+223 65 36 02 26 </p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Localisation</h3>
+                            <p>Marché de Niarela , Bamako</p>
+                            <p>MALI</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Horaires d'ouverture</h3>
+                            <p>Lundi - Samedi: 8h - 19h</p>
+                            <p>Dimanche: 9h - 15h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="whatsapp-order">
+                    <a href="#" id="whatsappOrderBtn" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        Commander via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Riz & Céréales</h3>
+                    <p>Votre partenaire de confiance pour des céréales de qualité.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#produits">Produits</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Catégories</h4>
+                    <ul>
+                        <li><a href="#">Riz</a></li>
+                        <li><a href="#">Mil</a></li>
+                        <li><a href="#">Maïs</a></li>
+                        <li><a href="#">Blé</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Recevez nos offres promotionnelles</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Votre email">
+                        <button type="submit" class="btn btn-small">S'inscrire</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Riz & Céréales. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Produit ajouté au panier</span>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
